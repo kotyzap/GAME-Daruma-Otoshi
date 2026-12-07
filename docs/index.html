@@ -57,6 +57,7 @@ h3{margin:0 0 6px;font-size:18px}
 .btn.ghost{color:var(--accent)}
 .phone{justify-self:center;width:min(320px,100%);aspect-ratio:390/844;border-radius:34px;overflow:hidden;border:10px solid #1b1512;box-shadow:var(--shadow);background:#000}
 .phone img{width:100%;height:100%;object-fit:cover}
+.phone iframe{background:transparent}
 section{padding:48px 0;border-top:1px solid var(--line)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
@@ -92,7 +93,11 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
     </div>
     <p style="font-size:14px;color:var(--muted);margin-top:14px">Phone, tablet or desktop. No install, no account.</p>
   </div>
-  <div class="phone"><img src="img/play.jpg" alt="The game on a phone: the daruma on four coloured rings, a wooden mallet beside the bottom one, the power meter below"></div>
+  <!-- self-running preview: the real game in ?demo mode (plays by itself, silent, saves nothing); the screenshot shows until it loads -->
+  <a class="phone" href="https://daruma.4xs.dev" aria-label="Play Daruma Otoshi" style="position:relative;display:block">
+    <img src="img/play.jpg" alt="The game on a phone: the daruma on four coloured rings, a wooden mallet beside the bottom one, the power meter below" style="position:absolute;inset:0">
+    <iframe src="https://daruma.4xs.dev/?demo" title="Daruma Otoshi playing by itself" loading="lazy" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none"></iframe>
+  </a>
 </div>
 
 <section id="toy"><div class="wrap two">
